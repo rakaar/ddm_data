@@ -1,0 +1,4 @@
+{
+  "current_entry": "abort ~ progress_100 + current_led + log1p_entry_latency_s",
+  "with_candidate": "abort ~ progress_100 + current_led + previous_outcome * previous_in_port_light + previous_timed_fix_s + heard_abs_ild_centered + heard_abl_centered + older_abort + log1p_entry_latency_s + previous_in_port_led_s + longer_abort_fraction + post_sound_rt_after_correct + post_sound_rt_after_incorrect + earlier_lit_abort"
+}

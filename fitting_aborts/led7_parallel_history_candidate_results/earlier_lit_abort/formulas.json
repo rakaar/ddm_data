@@ -1,0 +1,4 @@
+{
+  "with_older_abort": "abort ~ progress_100 + current_led + previous_outcome * previous_in_port_light + previous_timed_fix_s + heard_abs_ild_centered + heard_abl_centered + older_abort",
+  "with_candidate": "abort ~ progress_100 + current_led + previous_outcome * previous_in_port_light + previous_timed_fix_s + heard_abs_ild_centered + heard_abl_centered + older_abort + earlier_lit_abort"
+}
