@@ -1,0 +1,28 @@
+{
+  "fits": {
+    "original": "/home/rlab/raghavendra/ddm_data/ASD_Human_Data/visual_npl_alpha_shared_gaussian_delay_rt_choice_lapse_0_1p8s",
+    "widened": "/home/rlab/raghavendra/ddm_data/ASD_Human_Data/visual_npl_alpha_shared_gaussian_delay_rt_choice_lapse_0_1p8s_wide_lambda_t0"
+  },
+  "groups": {
+    "Control": {
+      "trials": 6574,
+      "identical_trial_and_condition_hashes": {
+        "selected_trials.csv": "6d9602149f8a8613db15eb8bcbb7a2ebc9f0bf2808b1abd962236017fa24c5f0",
+        "excluded_trials.csv": "8f0b9fb61f682638ead6b08daf962240b5f0882474dfb16d64354af2fbeee89d",
+        "conditions.csv": "06e495bbce90cce41fa47888e3bf1a8daea2dba36ba5218a9dc1dd4c185403ae"
+      },
+      "original_posterior_sha256": "4b7d1e8939b00ac73ee2a2570cf0a513da8ca5ad2b81bdc7f0358da6fd247675",
+      "widened_posterior_sha256": "46392353d301d8424b64a63695a7743891fd13aeb9c38ce36db2819760399e36"
+    },
+    "ASD": {
+      "trials": 4770,
+      "identical_trial_and_condition_hashes": {
+        "selected_trials.csv": "631753ee9ebbe4afb8468bafa9487ad29c4b211cfa63ea7bd0e9eb8a3a896274",
+        "excluded_trials.csv": "a14fd21223e6351cd2da77047827c9a73d7c0a2aa57743a6e6db73143db68be7",
+        "conditions.csv": "569064869d93deca0f91b7feec91a4a8f675875427541f4f6ecd2f64240741c0"
+      },
+      "original_posterior_sha256": "bb1154a935ad55903a3b8d62d6005e2c7b4da2f555980c0aab5d8cf0aff7ce80",
+      "widened_posterior_sha256": "d467c7ef1adf584bc878fd77b60b87cdccfb5d637df1cb4b134f042c9ee084d6"
+    }
+  }
+}

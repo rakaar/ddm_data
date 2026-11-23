@@ -1066,3 +1066,9 @@ centered on the unchanged pooled-trial data dots. These scripts do not refit.
 The `share_final_human_model_2026-11-08/` folder is a local handoff snapshot;
 its archive and example outputs belong to the separate output backup. The
 canonical source links and guide above are the GitHub reading entry points.
+
+## Human visual NPL + alpha fits
+
+The November 23 comparison fits joint RT and choice separately for Control and ASD on valid simultaneous trials from 0–1.8 s. Run `fit_human_visual_npl_alpha.py --prior-profile wide --group Control` or `--group ASD` for the widened λ and T₀ priors. `human_visual_npl_alpha.py` defines the visual stimulus mapping and model.
+
+`validate_human_visual_npl_alpha_simulation.py` checks simulation against the likelihood. `verify_human_visual_npl_alpha.py` checks the trial mapping, numerical predictions and summaries. `report_human_visual_npl_alpha.py` generates the RT/choice and parameter figures. `compare_human_visual_npl_alpha_priors.py` compares the original and widened priors on identical trials. `plot_human_visual_npl_alpha_gamma_omega.py` compares the mechanistic predictions with the earlier direct estimates. `publish_human_visual_npl_alpha.py` updates the [November 23 result-book page](../docs/results/2026-11-23.md).

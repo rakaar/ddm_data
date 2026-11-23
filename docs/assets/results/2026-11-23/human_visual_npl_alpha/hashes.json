@@ -1,0 +1,20 @@
+{
+  "FIT_SPECIFICATION.md": "92b0c4db3878a7c694ec91bd31b0bc72eeff462d8f8b5580df63485f9afe7171",
+  "alpha_diagnostics.csv": "9dd089f3a83d4560aa80ad21f18cf79434e865eccb13410afba4b9e3277f5493",
+  "condition_metrics.csv": "dba66fa05ebb4c1aef6b7e6d6abe436c79bfbcb22f18758b7fb4408ff2590719",
+  "derived_parameters.csv": "205cbc2340fbbd0f6983b5a63a3d8840564f9928af23440b86adb8944003a952",
+  "fit_human_visual_npl_alpha.py": "07c742187183eede8774c61114da92df40fea8afd8902796030e4685167fb049",
+  "fit_quality.csv": "3bd05c4f7e863597a0ac661a9dfae813e347f74efb2b589a722bb8a021715748",
+  "human_visual_npl_alpha.py": "3c7468b6e2ee4de8b30106fe0601455877b2058c2e6bfaeae39d8d916a95ad7d",
+  "noiseless_alpha_sensitivity.csv": "3624b49e7a5c870e9c176fb05980f8765a3f4676f5390d92ddf6216574aa1cad",
+  "original_vs_widened_fit_quality.csv": "87a28ae47fc400b7734468cdc587c9f22867af56288b8c2c40d522e63c276834",
+  "original_vs_widened_posteriors.csv": "02432795507c03edb1818eee4dcab58b3926f1d01a54d4cb3b055293b6fc83c2",
+  "parameter_summary.csv": "e950ad790198ee54410ae8971de0342d62f5d2df7e1d4c7f667238110665f491",
+  "prior_comparison_validation.json": "b5bb2207cbf2055e77042164e637ae45ee9bb1c6b883e2a9f4e4f044928e7c15",
+  "visual_npl_alpha_audits.zip": "45ee4c44f150b6170518391b855c3f11661bb4ab17fb5dc5e73183aa0068f768",
+  "visual_npl_alpha_data_model.pdf": "59e5e09436e84a996076006430e9be915eed8bc5cd8ca880936dd6567f9478b8",
+  "visual_npl_alpha_data_model.png": "e2d650db422e1c9fefdc8b08216c0c399c9ca3d4503a79e01d50e7fbe4bb0ae8",
+  "visual_npl_alpha_parameters.pdf": "533e3d4a0f155dc8e6fd648796ba11388052e8e07849a001332011f5de14d158",
+  "visual_npl_alpha_parameters.png": "b4f5ac61ef623a15642265f528ac268aafb6ba6dc905f44316633cd7a1629b18",
+  "visual_npl_alpha_posteriors.zip": "0a4190a82cd842d138dca5b67f9d14bd435aa0799d0957e41a9aa21a86f2786b"
+}
