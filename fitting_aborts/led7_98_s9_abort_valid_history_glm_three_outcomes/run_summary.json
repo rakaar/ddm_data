@@ -1,0 +1,346 @@
+{
+  "animal": 98,
+  "session_type": 9,
+  "formula": "abort ~ progress_100 + current_led + previous_outcome * previous_in_port_light",
+  "source": "/home/rlab/raghavendra/ddm_data/raw_data/LED7_s9.csv",
+  "previous_outcome_coding": "three",
+  "previous_outcome_levels": [
+    "correct",
+    "incorrect",
+    "abort"
+  ],
+  "source_sha256": "01ab38d859cb9d561e1e13f07980ddeb47f14f98c6c6df46ead3d321bedab019",
+  "progress_unit": 100,
+  "pair_counts": {
+    "included": 10418,
+    "other current outcome": 860,
+    "other previous outcome": 283,
+    "no adjacent predecessor": 52
+  },
+  "folds": [
+    {
+      "scheme": "grouped",
+      "fold": 1,
+      "training_sessions": [
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98
+      ],
+      "test_sessions": [
+        75,
+        76,
+        77,
+        78,
+        79
+      ],
+      "training_trials": 7884,
+      "test_trials": 2534,
+      "converged": true
+    },
+    {
+      "scheme": "grouped",
+      "fold": 2,
+      "training_sessions": [
+        75,
+        76,
+        77,
+        78,
+        79,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98
+      ],
+      "test_sessions": [
+        80,
+        81,
+        82,
+        83,
+        84
+      ],
+      "training_trials": 8052,
+      "test_trials": 2366,
+      "converged": true
+    },
+    {
+      "scheme": "grouped",
+      "fold": 3,
+      "training_sessions": [
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        90,
+        91,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98
+      ],
+      "test_sessions": [
+        85,
+        86,
+        87,
+        88,
+        89
+      ],
+      "training_trials": 8471,
+      "test_trials": 1947,
+      "converged": true
+    },
+    {
+      "scheme": "grouped",
+      "fold": 4,
+      "training_sessions": [
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        95,
+        96,
+        97,
+        98
+      ],
+      "test_sessions": [
+        90,
+        91,
+        93,
+        94
+      ],
+      "training_trials": 8821,
+      "test_trials": 1597,
+      "converged": true
+    },
+    {
+      "scheme": "grouped",
+      "fold": 5,
+      "training_sessions": [
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        93,
+        94
+      ],
+      "test_sessions": [
+        95,
+        96,
+        97,
+        98
+      ],
+      "training_trials": 8444,
+      "test_trials": 1974,
+      "converged": true
+    },
+    {
+      "scheme": "forward",
+      "fold": 1,
+      "training_sessions": [
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85
+      ],
+      "test_sessions": [
+        86,
+        87,
+        88
+      ],
+      "training_trials": 4901,
+      "test_trials": 1339,
+      "converged": true
+    },
+    {
+      "scheme": "forward",
+      "fold": 2,
+      "training_sessions": [
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88
+      ],
+      "test_sessions": [
+        89,
+        90,
+        91
+      ],
+      "training_trials": 6240,
+      "test_trials": 1365,
+      "converged": true
+    },
+    {
+      "scheme": "forward",
+      "fold": 3,
+      "training_sessions": [
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91
+      ],
+      "test_sessions": [
+        93,
+        94
+      ],
+      "training_trials": 7605,
+      "test_trials": 839,
+      "converged": true
+    },
+    {
+      "scheme": "forward",
+      "fold": 4,
+      "training_sessions": [
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        93,
+        94
+      ],
+      "test_sessions": [
+        95,
+        96
+      ],
+      "training_trials": 8444,
+      "test_trials": 949,
+      "converged": true
+    },
+    {
+      "scheme": "forward",
+      "fold": 5,
+      "training_sessions": [
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        93,
+        94,
+        95,
+        96
+      ],
+      "test_sessions": [
+        97,
+        98
+      ],
+      "training_trials": 9393,
+      "test_trials": 1025,
+      "converged": true
+    }
+  ],
+  "sessions_without_eligible_pairs": [
+    92
+  ],
+  "full_fit_converged": true,
+  "covariance": "clustered by recording session, t intervals"
+}
