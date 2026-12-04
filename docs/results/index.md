@@ -61,3 +61,5 @@ Daily result pages:
 - [2026-11-08](2026-11-08.md) — SHANK3 WT/HOM current Gamma/Omega fits (Omega upper 25 s⁻¹): RTDs, psychometrics, posterior parameters and both NPL+alpha comparisons. Superseded 15-bound figures are retired.
 - [2026-11-12](2026-11-12.md)
 - [ASD0047 only: joint fit, posterior corners and two-stage comparisons](2026-11-12.md#shank3-cohort-1-asd0047-joint-proactive-nplalpha-and-contaminants)
+
+- [2026-12-04 · LED7 time without LED between trials](2026-12-04.md#led7-time-without-led-between-trials) · [Five-fold test AUROC for pooled LED7 abort models](2026-12-04.md#five-fold-test-auroc-for-pooled-led7-abort-models)

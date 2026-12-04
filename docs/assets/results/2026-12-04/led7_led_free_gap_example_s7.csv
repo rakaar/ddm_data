@@ -1,0 +1,5 @@
+interval,start_s_from_led_off,end_s_from_led_off,duration_s,calculation
+LED off to previous trial end,0.0,0.8260828405618668,0.8260828405618668,86400 × (trial_end[t−1] − trial_start[t−1]) − time_to_CNP[t−1] − timed_fix[t−1]
+Intertrial interval,0.8260828405618668,2.104078322649002,1.2779954820871353,86400 × (trial_start[t] − trial_end[t−1])
+Trial start to center entry,2.104078322649002,2.941968947649002,0.837890625,time_to_CNP[t]
+Center entry to LED onset,2.941968947649002,3.335242746982605,0.39327379933360307,"min(timed_fix[t], LED_onset_wrt_fix[t])"

@@ -18,3 +18,13 @@ The first command fits models 1–7 using past light, reward, hold time, abort, 
 The four output directories under `results/` are `history_only_glms_six_rats`, `history_trial_fraction_six_rats`, `history_trial_fraction_entry_time_six_rats` and `history_trial_fraction_log_entry_time_six_rats`, in run order. Each contains held-out probabilities, fold estimates and a cumulative score table. The final `five_fold_auroc.csv` contains 198 rat/type/model scores over 245,351 eligible trials.
 
 `led7_abort_history_site.zip` contains the published static site from Sites source commit `e32a9d55990a8e2fab277a3e2235499eedd3b4ef`. Extract and open `dist/index.html` to explore offline.
+
+## Pooled rat and session GLMMs on trial-level folds
+
+Run `.venv/bin/python fitting_aborts/led7_abort_history_search/fit_pooled_trial_led_gap_glmm.py` with R and `lme4` installed. The script calls `Rscript` (override its path with `RSCRIPT`). It uses the original six-rat trial IDs, Juan’s fixation-referenced `LED_onset`, and five new within-session folds seeded with 20261204. Within each fold it excludes training trials whose immediate predecessor is held out.
+
+Each session type has four logistic GLMMs. All four include previous reward, in-port light exposure and abort, with Gaussian random intercepts for rat and recording session within rat. We fit each combination of including or omitting current intended fixation and the completed LED-free gap. The gap term contributes only after previous light exposure and uses the current exit time on some trials.
+
+Method (a) randomly subsamples training valid trials to the number of aborts. Method (b) uses all training rows and assigns half the total weight to each outcome. Test weights equalize the four outcome × current LED cells within each rat and fold. Pool held-out predictions across rats and folds to obtain one AUROC per type and model. The `results/pooled_trial_led_gap_glmm/` directory contains the score table, scored trials and sampling indicators, training counts, raw-scale coefficients and training-session random intercepts.
+
+The figure script `plot_led_free_gap_example.py` reproduces the three session-type timelines and their interval CSVs under `docs/assets/results/2026-12-04/`. The December 4 result-book page documents the gap, the four model formulas, and the balanced AUROC tables.
