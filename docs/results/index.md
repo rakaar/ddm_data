@@ -63,3 +63,5 @@ Daily result pages:
 - [ASD0047 only: joint fit, posterior corners and two-stage comparisons](2026-11-12.md#shank3-cohort-1-asd0047-joint-proactive-nplalpha-and-contaminants)
 - [2026-11-23 · Human visual NPL + alpha](2026-11-23.md#human-rt-visual-npl-alpha-with-shared-gaussian-delay)
 - [2026-11-23 · Human RT: predicted versus directly fitted Gamma and Omega](2026-11-23.md#human-rt-predicted-versus-directly-fitted-gamma-and-omega)
+
+- [2026-12-04 · LED7 time without LED between trials](2026-12-04.md#led7-time-without-led-between-trials) · [Five-fold test AUROC for pooled LED7 abort models](2026-12-04.md#five-fold-test-auroc-for-pooled-led7-abort-models)
