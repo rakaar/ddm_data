@@ -28,3 +28,11 @@ Each session type has four logistic GLMMs. All four include previous reward, in-
 Method (a) randomly subsamples training valid trials to the number of aborts. Method (b) uses all training rows and assigns half the total weight to each outcome. Test weights equalize the four outcome × current LED cells within each rat and fold. Pool held-out predictions across rats and folds to obtain one AUROC per type and model. The `results/pooled_trial_led_gap_glmm/` directory contains the score table, scored trials and sampling indicators, training counts, raw-scale coefficients and training-session random intercepts.
 
 The figure script `plot_led_free_gap_example.py` reproduces the three session-type timelines and their interval CSVs under `docs/assets/results/2026-12-04/`. The December 4 result-book page documents the gap, the four model formulas, and the balanced AUROC tables.
+
+## Previous light and the two-bin abort hazard
+
+The December 4 coefficient figures use the subsampled gap and current-exposure fits (`fit_subsampled_gap_coefficients.R`, `fit_subsampled_current_exposure.py`, `subsampled_current_exposure.R`). The current-assignment and type-8 intended-fixation comparisons and accompanying plot scripts use the same trial design.
+
+For the December 9–10 figures, run `fit_s7_two_bin_cutoffs.py --interaction-fix-intercepts --session-type 7` (or 8 or 9). Add `--led-gap` for the scheduled/imputed gap or `--completed-gap` for the retrospective gap. The script runs `compare_s8_two_bin_pamm.R` with R packages pammtools and mgcv. The type-8 two-bin fit and comparison scripts record the earlier model comparisons. `incident_auc.py` ranks held-out aborts against simultaneous controls. The single-intercept, two-intercept, LED-onset and history plot scripts read saved estimates. `plot_interaction_fix_intercepts.py` draws the final six panels with the corresponding gap option.
+
+`audit_completed_gap_hazard.py` reconstructs the gap and fits independent Poisson models through `audit_completed_gap_hazard.R`. Run once per session type, then run `plot_completed_gap_audit.py`. Tables and the diagnostic figure are in `results/completed_gap_audit/`. Only the gap ending at fixation entry avoids using the current exit in the gap calculation. The December 10 result-book page documents all three cases for coding the completed gap.

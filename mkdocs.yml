@@ -71,6 +71,8 @@ nav:
       - "2026-11-08": results/2026-11-08.md
       - "2026-11-12": results/2026-11-12.md
       - "2026-12-04": results/2026-12-04.md
+      - "2026-12-09": results/2026-12-09.md
+      - "2026-12-10": results/2026-12-10.md
 markdown_extensions:
   - toc:
       permalink: true

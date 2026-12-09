@@ -63,3 +63,5 @@ Daily result pages:
 - [ASD0047 only: joint fit, posterior corners and two-stage comparisons](2026-11-12.md#shank3-cohort-1-asd0047-joint-proactive-nplalpha-and-contaminants)
 
 - [2026-12-04 · LED7 time without LED between trials](2026-12-04.md#led7-time-without-led-between-trials) · [Five-fold test AUROC for pooled LED7 abort models](2026-12-04.md#five-fold-test-auroc-for-pooled-led7-abort-models)
+- [2026-12-09 · LED7 abort hazard with one intercept](2026-12-09.md#led7-abort-hazard-with-one-intercept) · [Separate early and late intercepts](2026-12-09.md#led7-abort-hazard-with-separate-early-and-late-intercepts) · [Removing intended fixation](2026-12-09.md#two-intercept-abort-hazard-without-intended-fixation-as-a-predictor) · [LED onset and history interactions](2026-12-09.md#led-onset-and-previous-trial-history-interactions) · [Intended fixation and the intercepts](2026-12-09.md#intended-fixation-and-the-early-and-late-intercepts) · [One scheduled or imputed LED gap per trial](2026-12-09.md#one-scheduled-or-imputed-led-gap-per-trial)
+- [2026-12-10 · Abort hazard with the completed LED-free gap](2026-12-10.md#abort-hazard-with-the-completed-led-free-gap)
