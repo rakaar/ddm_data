@@ -1,0 +1,6 @@
+cutoff,model,fold,events,auc
+0.6,all_shared_fix,1,2960,0.5992611921026131
+0.6,all_shared_fix,2,2965,0.6025189555055789
+0.6,all_shared_fix,3,2961,0.599003773309225
+0.6,all_shared_fix,4,2954,0.600740207776016
+0.6,all_shared_fix,5,2960,0.5995634775231397

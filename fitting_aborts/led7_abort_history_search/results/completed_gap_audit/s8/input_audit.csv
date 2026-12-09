@@ -1,0 +1,2 @@
+session_type,trials,positive_gaps,zero_gaps,max_gap_difference,aborts_with_gap,q25,q50,q75,total_intervals,risk_seconds,events
+8,98046,31510,66536,7.105427357601002e-15,5256,3.090799363256352,4.142744481241126,13.215569940576007,158076,52124.56082072015,15879

@@ -1,0 +1,11 @@
+cutoff,model,fold,events,scored_events,auc
+0.6,one_fix_interactions,1,2403,2402,0.594935948859739
+0.6,one_fix_interactions,2,2404,2404,0.5927674085332929
+0.6,one_fix_interactions,3,2411,2411,0.607560874117345
+0.6,one_fix_interactions,4,2418,2417,0.5973385414829209
+0.6,one_fix_interactions,5,2414,2414,0.598148272303389
+0.6,two_fix_interactions,1,2403,2402,0.6198241856871639
+0.6,two_fix_interactions,2,2404,2404,0.6130750097323969
+0.6,two_fix_interactions,3,2411,2411,0.6248714309939439
+0.6,two_fix_interactions,4,2418,2417,0.6185941985980158
+0.6,two_fix_interactions,5,2414,2414,0.6203287721412123

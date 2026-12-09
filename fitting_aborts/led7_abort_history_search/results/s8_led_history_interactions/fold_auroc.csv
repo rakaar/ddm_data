@@ -1,0 +1,6 @@
+cutoff,model,fold,events,scored_events,auc
+0.6,led_history_interactions,1,3169,3169,0.6498005303745278
+0.6,led_history_interactions,2,3176,3176,0.6534239001199613
+0.6,led_history_interactions,3,3177,3177,0.6506981634033961
+0.6,led_history_interactions,4,3177,3177,0.647771647587087
+0.6,led_history_interactions,5,3180,3180,0.6494772659984805

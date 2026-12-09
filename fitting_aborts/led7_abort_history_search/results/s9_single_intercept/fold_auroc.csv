@@ -1,0 +1,6 @@
+cutoff,model,fold,events,scored_events,auc
+0.6,single_intercept,1,2403,2402,0.5943380618857007
+0.6,single_intercept,2,2404,2404,0.5920739685736995
+0.6,single_intercept,3,2411,2411,0.6072421848474476
+0.6,single_intercept,4,2418,2417,0.5970878707115777
+0.6,single_intercept,5,2414,2414,0.5990825676262314
