@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MV93 · Tracking review</title>
+<link rel="stylesheet" href="/style.css"><script defer src="/review.js"></script>
+</head>
+<body data-band="0">
+<header class="mast"><div class="top wrap">
+<div class="brand"><svg class="logo" viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="12" fill="#163c3b"/><g fill="none" stroke="#90ecd1" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19C3 13 14 4 18 13Q21 12 24 13C28 4 39 13 30 19C30 24 25 32 21 32S12 24 12 19Z"/><path d="M15 25L7 23M15 28L8 30M27 25L35 23M27 28L34 30"/><path d="M17 20v1M25 20v1M20 28h2" stroke="white" stroke-width="2.4"/></g></svg>
+<div><h1>Tracking review</h1><p>MV93 <span>·</span> LED7 <span>·</span> Session type 7 <span>·</span> LED off</p></div></div>
+<div class="headActions"><div class="progressGroup"><b id="progress">0 / 200 reviewed</b><div class="progress"><div id="fill"></div></div></div>
+<button id="quality" class="outline"><i data-icon="chart"></i>Quality checks</button>
+<button id="export" class="dark"><i data-icon="download"></i>Export CSV</button></div>
+</div></header>
+<main class="wrap">
+<div class="startMessage" id="startMessage" role="status">Loading trial library…</div>
+<div class="layout" hidden id="layout">
+<aside class="library card">
+<div class="peaks"><div class="sectionLabel">Reaction time</div>
+<div id="peaks"><button class="peak" data-peak="0" aria-pressed="true"><span><strong>First peak</strong><small>0–200 ms</small></span><svg viewBox="0 0 120 44" aria-hidden="true"></svg></button>
+<button class="peak" data-peak="1" aria-pressed="false"><span><strong>Second bump</strong><small>&gt;200–350 ms</small></span><svg viewBox="0 0 120 44" aria-hidden="true"></svg></button></div>
+<button id="random"><i data-icon="shuffle"></i>Random trial</button>
+</div>
+<div class="listTop"><div class="row"><h2>Trials</h2><span id="groupStats"></span></div>
+<div class="tools"><select id="filter" aria-label="Filter trials"><option value="all">Random sample · 100</option><option value="open">Unreviewed</option><option value="good">Looks good</option><option value="unsure">Unsure</option><option value="error">Tracking error</option><option value="extras">Flagged extras</option></select>
+<button id="searchButton" class="square" title="Find a trial by ID" aria-label="Find a trial"><i data-icon="search"></i></button></div>
+<form id="searchBox" hidden><input id="jump" placeholder="Trial ID in this review" aria-label="Trial ID" inputmode="numeric" autocomplete="off"><button type="submit">Go</button></form>
+<div hidden id="message" role="status"></div>
+</div>
+<div id="trialList" aria-label="Trial list"></div>
+</aside>
+<section class="workspace card" aria-label="Selected trial">
+<div id="trialHead" class="row">
+<div><div class="trialTitle"><h2 id="trialTitle"></h2><span id="rt"></span></div><div id="session"></div></div>
+<div class="nav"><button id="prev" class="square" aria-label="Previous trial" title="Previous trial"><i data-icon="prev"></i></button><button id="next" class="square" aria-label="Next trial" title="Next trial"><i data-icon="next"></i></button></div>
+</div>
+<div id="stage">
+<canvas id="movie" width="1400" height="1000" role="img" aria-label="Camera image with selected tracking overlays"></canvas>
+<div class="stamp"><span id="phase"></span><span id="stamp"></span></div>
+<div class="imageActions"><button id="zoom" title="Zoom around the sound reference">1×</button><button id="expand" title="Full screen" aria-label="Full screen"><i data-icon="expand"></i></button></div>
+<div id="loading" role="status">Loading clip…</div>
+</div>
+<div id="transport">
+<div id="rail"><div class="railBg"></div><div id="interval"></div><button id="sound" class="event" title="Last frame at or before sound">Sound</button><button id="exit" class="event" title="Last frame at or before exit">Exit</button><input id="scrub" aria-label="Frame" min="0" max="1" type="range"><span id="playhead"></span></div>
+<div class="controls"><div><button id="play" aria-label="Play" title="Play or pause (space)"><i data-icon="play"></i></button>
+<button id="back" class="bare" aria-label="Previous frame" title="Previous frame (←)"><i data-icon="stepBack"></i></button>
+<button id="forward" class="bare" aria-label="Next frame" title="Next frame (→)"><i data-icon="step"></i></button><span id="frameText"></span></div>
+<div><button id="loop" class="bare" aria-pressed="true" aria-label="Loop playback" title="Loop playback"><i data-icon="repeat"></i></button>
+<select aria-label="Playback speed" id="speed"><option value="0.1">0.1×</option><option value="0.25" selected>0.25×</option><option value="0.5">0.5×</option><option value="1">1×</option></select></div></div>
+</div>
+<div class="overlays" id="overlayBar">
+<label><input type="checkbox" id="tracked" checked><b></b><span id="labelCenter">Center</span></label>
+<label><input type="checkbox" id="trail" checked><b></b>Trail</label>
+<label><input type="checkbox" id="sides"><b></b>Fittings</label>
+<label><input type="checkbox" id="dlc"><b></b>Raw DLC</label>
+<label><input type="checkbox" id="bright" checked><b></b>Contrast</label>
+<label title="Limit playback to the measured frames from sound to exit"><input type="checkbox" id="restrict">Play tracked only</label>
+</div>
+</section>
+<aside class="inspector">
+<section class="card focusBox"><div class="row"><h2>Headpiece detail</h2><span class="mag" title="Crop width in camera pixels"><i data-icon="magnify"></i>110 px</span></div>
+<canvas id="focus" width="660" height="346" role="img" aria-label="Magnified fixed crop of the headpiece"></canvas>
+<div class="trackNote" id="trackNote"></div></section>
+<section class="card assess">
+<div class="row"><h2>Review</h2><span id="saveState" role="status"></span></div>
+<p>Does the marker stay on the same feature from sound to exit?</p>
+<div id="ratings">
+<button data-grade="good"><i data-icon="check"></i>Looks good<kbd>1</kbd></button>
+<button data-grade="unsure"><i data-icon="question"></i>Unsure<kbd>2</kbd></button>
+<button data-grade="error"><i data-icon="cross"></i>Tracking error<kbd>3</kbd></button>
+</div>
+<label class="notes"><textarea rows="2" id="note" aria-label="Review notes" maxlength="1000" placeholder="Add a note…"></textarea></label>
+<div class="row noteLine"><button id="mark" class="link">Mark frame</button><button id="marked" class="link" hidden></button><button id="clear" class="link" hidden>Clear rating</button></div>
+<button id="info" class="outline"><i data-icon="activity"></i>Trial details &amp; diagnostics</button>
+</section>
+</aside>
+</div>
+<footer><span id="footnote">Camera time relative to scheduled sound onset</span><button class="link" id="help"><i data-icon="keyboard"></i>Controls &amp; guide</button></footer>
+</main>
+<dialog id="dialog"><div class="modalHeader"><h2 id="dialogTitle"></h2><button class="square" id="close" aria-label="Close"><i data-icon="cross"></i></button></div><div id="content"></div></dialog>
+</body></html>

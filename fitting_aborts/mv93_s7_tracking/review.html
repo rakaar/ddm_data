@@ -1,0 +1,119 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MV93 • S7 headpiece review</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f6f7;color:#152735;font:15px/1.45 system-ui,sans-serif;margin:0}main{max-width:1120px;padding:24px;margin:auto}h1{font-size:27px;margin:6px 0 16px}article{display:grid;grid-template-columns:minmax(0,700px) minmax(265px,1fr);gap:20px}section,aside{min-width:0}aside{background:white;border:1px solid #dfe5e9;padding:18px;border-radius:12px}button,select{cursor:pointer;background:white;font:inherit;color:inherit;padding:7px 10px;border:1px solid #bac9d0;border-radius:7px}button:hover{background:#e6eff6}header,nav,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0 12px}canvas{width:100%;display:block;border-radius:7px}#im{background:#172026}#line{background:#f1f5f7;cursor:crosshair}input[type=range]{width:100%;margin:12px 0;accent-color:#28628b}small,.muted{color:#536370;font-size:13px}h2{font-size:21px;margin:0 0 8px}dd{font-weight:550;margin:0;text-align:right}dl{display:grid;grid-template-columns:1fr 1fr;gap:11px 6px;font-size:14px}#status{padding:10px;border-radius:6px;font-weight:600;margin:12px 0}.good{color:#006454;background:#dcf4ea}.bad{color:#973a0b;background:#ffeddf}#time{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:600}b{font-weight:600}#play{background:#164a67;color:white}#name{overflow-wrap:anywhere}label{cursor:pointer}hr{border:none;border-top:1px solid #dfe5e9;margin:16px 0}@media(max-width:850px){article{display:block}main{padding:12px}}
+</style>
+<main><small>LED7 &nbsp; / &nbsp; MV93 &nbsp; / &nbsp; SETUP 3 &nbsp; / &nbsp; S7 LED OFF &nbsp; / &nbsp; RT 0–600 ms</small>
+<h1>Headpiece movement around sound onset</h1>
+<header><select id="group" aria-label="Sample"><option value="test">New sample</option><option value="prior">Earlier sample</option></select>
+<select id="type" aria-label="Screen"><option value="all">All trials</option><option value="pass">Tracked through exit</option><option value="fail">Interrupted by exit</option><option value="whole">Entire clip tracked</option></select>
+<select id="rt" aria-label="RT range" hidden><option value="0">All RTs</option><option value="1">0–200 ms</option><option value="2">Over 200 to 350 ms</option><option value="3">Over 350 to 600 ms</option></select>
+<button id="prev">‹</button><select id="pick" aria-label="Trial"></select><button id="next">›</button><span id="count" class="muted"></span></header>
+<div id="searchbar" hidden><label>Go to trial <input id="jump" type="number" step="1" style="width:105px;font:inherit;padding:5px;border:1px solid #bac9d0;border-radius:6px"></label> <button id="go">Go</button> <small id="msg"></small></div>
+<article style="margin-top:12px"><section>
+<canvas id="im" width="700" height="500" aria-label="Original camera with headpiece center estimates"></canvas>
+<input type="range" min="0" value="0" id="scrub" aria-label="Frame">
+<nav><button id="play">Play ¼×</button><button id="back">−1</button><button id="forward">+1</button><button id="sound">Sound</button><button id="exit">Exit</button><span id="time"></span></nav>
+<footer><label><input id="tracked" type="checkbox" checked> <b style="color:#00765c">Green circle</b> checked path</label>
+<label><input id="raw" type="checkbox" checked> <b style="color:#bc4900">Orange cross</b> raw DLC</label>
+<label><input type="checkbox" id="trail" checked> Path to frame</label></footer>
+</section>
+<aside><h2 id="title"></h2><div id="detail"></div><div id="status"></div>
+<small>Movement from the last frame at or before sound</small>
+<canvas id="line" width="600" height="330" aria-label="Horizontal and vertical displacement versus time"></canvas>
+<small><b style="color:#036a97">Horizontal</b> &nbsp; <b style="color:#9e4b83">Vertical</b> &nbsp; · &nbsp; pixels</small>
+<dl id="values"></dl><hr><div id="why"></div><p class="muted">The green path stops at an unreliable link. Gaps stay blank. A continuous path can still follow the wrong feature.</p><small id="name"></small>
+</aside></article><small>Frame times use the camera clock. Exit is the logged center-port withdrawal. The cross shows the model prediction even on rejected frames. Use ← and → to step.</small></main>
+<script>
+const data=/*RECORDS*/, el=id=>document.getElementById(id), ctx=el('im').getContext('2d'), line=el('line').getContext('2d')
+const full=/*ALL*/false;let r,frames=[],i=0,rows=[],timer=0,version=0
+const reasons={ok:'Continuous through exit',no_anchor:'No stable reference at sound',step_disagreement:'DLC and image movement disagree',weak_dlc:'Weak center prediction',patch_failed:'Unreliable patch match',drift:'Longer comparison disagrees',dlc_jump:'Large DLC jump',patch_jump:'Large image jump',camera_gap:'Missing camera frame',exit_gap:'Gap around exit',dlc_offset:'Track too far from DLC',disconnected:'Outside the continuous path'}
+function stop(){clearTimeout(timer);timer=0;el('play').textContent='Play ¼×'}
+function update(selected){
+  const group=el('group').value,rt=Number(el('rt').value)
+  rows=data.filter(q=>(full?(group==='all'||q.session===Number(group)):q.split===group)
+    &&(!rt||rt===(q.rt_ms<=200?1:q.rt_ms<=350?2:3))
+    &&({all:true,pass:q.through_exit,fail:!q.through_exit,whole:q.whole_clip})[el('type').value])
+  el('pick').replaceChildren(...rows.map(q=>new Option('Trial '+q.trial+' · '+Math.round(q.rt_ms)+' ms',q.trial)))
+  if(selected && rows.includes(selected))el('pick').value=selected.trial
+  choose()
+}
+function choose(){
+  stop()
+  for(const frame of frames)frame.close?.()
+  frames=[]; version++
+  r=rows[el('pick').selectedIndex]
+  document.querySelector('article').hidden=!r
+  document.querySelector('article').style.display=r?'':'none'
+  el('count').textContent=r?(rows.indexOf(r)+1)+' of '+rows.length:'No matching trials'
+  if(!r)return
+  el('why').textContent='Loading images…'
+  el('values').textContent=''
+  el('time').textContent=''
+  line.clearRect(0,0,600,330)
+el('title').textContent='Trial '+r.trial+' · Session '+r.session;el('detail').textContent='RT '+r.rt_ms.toFixed(1)+' ms   ·   '+r.choice+'   ·   '+(r.success===1?'correct':'incorrect')
+el('status').className=r.through_exit?'good':'bad';el('status').textContent=reasons[r.reason];el('name').textContent=r.source
+el('scrub').max=r.series.length-1;i=nearest(0);ctx.clearRect(0,0,700,500);const s=document.createElement('script');s.src='images/'+r.trial+'.js';s.onload=()=>s.remove();s.onerror=()=>el('why').textContent='Missing review images';document.head.appendChild(s)}
+function nearest(t){return r.series.reduce((best,p,j)=>Math.abs(p[0]-t)<Math.abs(r.series[best][0]-t)?j:best,0)}
+function got(t,a){if(r.trial!==t)return;frames=a.map(str=>{let img=new Image();img.src='data:image/jpeg;base64,'+str;return img});draw()}
+// A VP8 packet corresponds to a single display frame. The position table stays in camera order.
+async function gotVideo(t,packets){
+  if(r?.trial!==t)return
+  const serial=version,decoded=[]
+  let decoder
+  try{
+    if(!('VideoDecoder' in window))throw Error('Use Chrome with WebCodecs to view the images.')
+    let problem
+    decoder=new VideoDecoder({output:frame=>decoded.push(frame),error:e=>problem=e})
+    decoder.configure({codec:'vp8',codedWidth:700,codedHeight:500,hardwareAcceleration:'prefer-software'})
+    packets.forEach((s,j)=>{
+      const b=atob(s),buf=new Uint8Array(b.length)
+      for(let k=0;k<b.length;k++)buf[k]=b.charCodeAt(k)
+      decoder.decode(new EncodedVideoChunk({data:buf,timestamp:j*10000,type:(buf[0]&1)?'delta':'key'}))
+    })
+    await decoder.flush()
+    if(problem)throw problem
+    if(serial!==version || t!==r?.trial)return
+    if(decoded.length!==r.series.length || decoded.some((p,j)=>p.timestamp!==j*10000))throw Error('Video and camera indices disagree.')
+    frames=decoded.splice(0);draw()
+  }catch(error){if(serial===version)el('why').textContent=error.message}
+  finally{if(decoder&&decoder.state!=='closed')decoder.close();decoded.forEach(f=>f.close())}
+}
+function show(j){if(!r)return;i=Math.max(0,Math.min(r.series.length-1,j));draw()}
+function draw(){if(!frames.length)return;const m=++version,img=frames[i],z=r.series[i];el('scrub').value=i;el('time').textContent=z[0].toFixed(1)+' ms'
+let paint=()=>{if(version!==m)return;ctx.drawImage(img,0,0);ctx.lineWidth=2;ctx.strokeStyle='#1cfda0'
+if(el('tracked').checked&&el('trail').checked){ctx.beginPath();for(let j=0;j<=i;j++){let p=r.series[j];if(p[6]!=null)ctx.lineTo(p[6],p[7])}ctx.stroke()}
+if(el('tracked').checked&&z[6]!=null){ctx.beginPath();ctx.arc(z[6],z[7],10,0,2*Math.PI);ctx.stroke()}
+if(el('raw').checked){ctx.strokeStyle='#ff892c';ctx.beginPath();ctx.moveTo(z[3]-6,z[4]);ctx.lineTo(z[3]+6,z[4]);ctx.moveTo(z[3],z[4]-6);ctx.lineTo(z[3],z[4]+6);ctx.stroke()}}
+if(full||img.complete)paint();else img.onload=paint
+el('values').innerHTML=[['Camera frame',z[2]],['From exit',z[1].toFixed(1)+' ms'],['DLC score',z[5].toFixed(2)],['Horizontal',z[8]==null?'—':z[8].toFixed(1)+' px'],['Vertical',z[9]==null?'—':z[9].toFixed(1)+' px']].map(([a,b])=>'<dt>'+a+'</dt><dd>'+b+'</dd>').join('')
+el('why').textContent=z[10]==='ok'?'This frame is connected to sound.':reasons[z[10]]||z[10]
+const X=t=>54+525*(t+100)/(200+r.rt_ms), limit=Math.max(10,...r.series.flatMap(p=>[Math.abs(p[8]),Math.abs(p[9])])).toFixed(0)*1,Y=v=>175-116*v/limit
+line.clearRect(0,0,600,330);line.font='22px system-ui';line.fillStyle='#445562';line.lineWidth=1.5
+for(let v of [limit,0,-limit]){line.strokeStyle='#c9d6de';line.beginPath();line.moveTo(54,Y(v));line.lineTo(580,Y(v));line.stroke();line.fillText(v,4,Y(v)+6)}
+for(let [t,lab] of [[0,'Sound'],[r.rt_ms,'Exit'],[z[0],'']]){line.strokeStyle=lab?'#879aa8':'#0a1e2d';line.lineWidth=lab?2:4;line.beginPath();line.moveTo(X(t),42);line.lineTo(X(t),306);line.stroke();if(lab)line.fillText(lab,X(t)-(t===0?62:0),30)}
+for(let k of [8,9]){line.strokeStyle=k===8?'#036a97':'#9e4b83';line.lineWidth=4;line.beginPath();for(let p of r.series)if(p[k]!=null)line.lineTo(X(p[0]),Y(p[k]));line.stroke()}}
+function step(d){stop();show(i+d)}
+function move(d){if(!r)return;el('pick').selectedIndex=(rows.indexOf(r)+d+rows.length)%rows.length;choose()}
+el('next').onclick=()=>move(1);el('prev').onclick=()=>move(-1);el('pick').onchange=choose;el('rt').onchange=el('type').onchange=el('group').onchange=()=>update()
+el('forward').onclick=()=>step(1);el('back').onclick=()=>step(-1);el('scrub').oninput=e=>{stop();show(+e.target.value)}
+el('sound').onclick=()=>{stop();show(nearest(0))};el('exit').onclick=()=>{stop();show(nearest(r.rt_ms))}
+el('line').onclick=e=>{stop();show(nearest((e.offsetX/el('line').clientWidth*600-54)/525*(200+r.rt_ms)-100))}
+for(let k of ['tracked','raw','trail'])el(k).onchange=draw
+document.onkeydown=e=>{if(e.target.tagName==='SELECT'||e.target.id==='jump')return;if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}}
+el('play').onclick=()=>{if(!frames.length)return;if(timer){stop();return}if(i===r.series.length-1)show(0);el('play').textContent='Pause';function tick(){if(i===r.series.length-1){stop();return}timer=setTimeout(()=>{show(i+1);tick()},4*(r.series[i+1][0]-r.series[i][0]))}tick()}
+const requested=data.find(q=>q.trial===Number(location.hash.slice(1)))
+if(full){
+  el('group').replaceChildren(new Option('All sessions','all'),...[...new Set(data.map(q=>q.session))].sort((a,b)=>a-b).map(n=>new Option('Session '+n,n)))
+  el('rt').hidden=el('searchbar').hidden=false
+  el('go').onclick=()=>{
+    const pick=data.find(q=>q.trial===Number(el('jump').value))
+    el('msg').textContent=pick?'':'No such trial in this S7 selection.'
+    if(!pick)return
+    el('group').value=pick.session;el('rt').value='0';el('type').value='all'
+    update(pick)
+  }
+  el('jump').onkeydown=e=>{if(e.key==='Enter')el('go').click()}
+}else if(requested){el('group').value=requested.split}
+update(requested)
+</script></html>

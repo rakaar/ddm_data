@@ -1211,3 +1211,13 @@ Transfer and audit files:
 - Versioned copies: `asd_analysis/shank3_cohort1_wt_hom_gamma_omega_gaussian_delay_by_abl_omega25/drive_backup_manifest.json` and `drive_backup_verification.json`.
 
 Status: **uploaded and independently verified**. This local ledger records the backup; no central Drive ledger was changed.
+
+## 2026-12-22 · MV93 S7 private review videos on Lavos
+
+The 200 review videos were uploaded to `raga:MV93_S7_tracking_review_20261222/` in the Champalimaud backup account. The new folder and each of its 200 files were verified as owner-only. No sharing permissions or existing Drive items were changed.
+
+- Local export directory on Lavos is `/home/rlab/.codex/visualizations/2026/12/18/01a28962-0910-7eb2-98f3-c20a086be052/MV93_s7_tracking/peak_review/drive_review_20261222/`. The `clips/` subdirectory is the upload source.
+- The sample contains 100 random trials at RT 0–200 ms and 100 at RT >200–350 ms. The 24 flagged extras are excluded. Of the 200, 194 show a center and six show movement only. Each MP4 compares unmarked and marked fixed crops, slowed to 8 fps and repeated for review.
+- A three-file test preceded the remaining 197 uploads. Expected and observed totals were 200 MP4s and 333,587,393 bytes. Every name, size, parent folder, MD5, SHA-1 and SHA-256 matched the local export or destination record.
+- Local logs are `pilot_transfer.log` and `upload_20261222_234541.log` in the export directory. The transfer ran in tmux session `mv93_s7_private_upload_20261222`. Local records include `manifest.csv`, `drive_index.csv` and `verification.json`. Only the MP4s were uploaded.
+- Export and checks are in `fitting_aborts/mv93_s7_tracking/peak_review/export_review_clips.py` and `verify_drive_review.py`.
